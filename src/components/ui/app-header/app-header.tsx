@@ -1,5 +1,7 @@
-import React, { FC } from 'react';
-import styles from './app-header.module.css';
+import { FC } from 'react';
+import { NavLink } from 'react-router-dom';
+import clsx from 'clsx';
+
 import { TAppHeaderUIProps } from './type';
 import {
   BurgerIcon,
@@ -7,12 +9,11 @@ import {
   Logo,
   ProfileIcon
 } from '@zlden/react-developer-burger-ui-components';
-import { NavLink } from 'react-router-dom';
-import clsx from 'clsx';
+import styles from './app-header.module.css';
 
 export const AppHeaderUI: FC<TAppHeaderUIProps> = ({ userName }) => (
   <header className={styles.header}>
-    <nav className={`${styles.menu} p-4`}>
+    <nav className={clsx(styles.menu, 'p-4')}>
       <div className={styles.menu_part_left}>
         <>
           <BurgerIcon type={'primary'} />

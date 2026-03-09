@@ -21,25 +21,43 @@ import {
 } from '@pages';
 import { AppHeader, IngredientDetails, Modal, OrderInfo } from '@components';
 import styles from './app.module.css';
+import { useEffect } from 'react';
+import { getUser } from '@slices/userSlice';
+import { useDispatch, useSelector } from '@store';
+import { fetchIngredients } from '@slices/ingredientsSlice';
+import { selectIsAuthenticated, selectIsAuthChecked } from '@selectors';
+import { Preloader } from '@ui';
 
 const ProtectedRoute = ({ onlyUnAuth = false }: { onlyUnAuth?: boolean }) => {
-  const isAuthenticated = false; // из стора
+  const location = useLocation();
+  const isAuthenticated = useSelector(selectIsAuthenticated);
+  const isAuthChecked = useSelector(selectIsAuthChecked);
+
+  if (!isAuthChecked) {
+    return <Preloader />;
+  }
 
   if (onlyUnAuth && isAuthenticated) {
     return <Navigate to='/' />;
   }
 
   if (!onlyUnAuth && !isAuthenticated) {
-    return <Navigate to='/login' />;
+    return <Navigate to='/login' state={{ from: location }} />;
   }
 
   return <Outlet />;
 };
 
 const App = () => {
+  const dispatch = useDispatch();
   const location = useLocation();
   const navigate = useNavigate();
   const background = location.state?.background;
+
+  useEffect(() => {
+    dispatch(getUser());
+    dispatch(fetchIngredients());
+  }, [dispatch]);
 
   return (
     <div className={styles.app}>
