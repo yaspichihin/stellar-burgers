@@ -15,47 +15,55 @@ export const AppHeaderUI: FC<TAppHeaderUIProps> = ({ userName }) => (
   <header className={styles.header}>
     <nav className={clsx(styles.menu, 'p-4')}>
       <div className={styles.menu_part_left}>
-        <>
-          <BurgerIcon type={'primary'} />
-          <NavLink
-            to='/'
-            className={({ isActive }) =>
-              clsx(styles.link, 'text text_type_main-default ml-2 mr-10', {
-                [styles.link_active]: isActive
-              })
-            }
-          >
-            Конструктор
-          </NavLink>
-        </>
-        <>
-          <ListIcon type={'primary'} />
-          <NavLink
-            to='/feed'
-            className={({ isActive }) =>
-              clsx(styles.link, 'text text_type_main-default ml-2', {
-                [styles.link_active]: isActive
-              })
-            }
-          >
-            Лента заказов
-          </NavLink>
-        </>
+        <NavLink
+          to='/'
+          className={({ isActive }) =>
+            clsx(styles.link, 'text text_type_main-default mr-10', {
+              [styles.link_active]: isActive
+            })
+          }
+        >
+          {({ isActive }) => (
+            <>
+              <BurgerIcon type={isActive ? 'primary' : 'secondary'} />
+              Конструктор
+            </>
+          )}
+        </NavLink>
+        <NavLink
+          to='/feed'
+          className={({ isActive }) =>
+            clsx(styles.link, 'text text_type_main-default', {
+              [styles.link_active]: isActive
+            })
+          }
+        >
+          {({ isActive }) => (
+            <>
+              <ListIcon type={isActive ? 'primary' : 'secondary'} />
+              Лента заказов
+            </>
+          )}
+        </NavLink>
       </div>
       <div className={styles.logo}>
         <Logo className='' />
       </div>
       <div className={styles.link_position_last}>
-        <ProfileIcon type={'primary'} />
         <NavLink
           to='/profile'
           className={({ isActive }) =>
-            clsx(styles.link, 'text text_type_main-default ml-2', {
+            clsx(styles.link, 'text text_type_main-default', {
               [styles.link_active]: isActive
             })
           }
         >
-          {userName || 'Личный кабинет'}
+          {({ isActive }) => (
+            <>
+              <ProfileIcon type={isActive ? 'primary' : 'secondary'} />
+              {userName || 'Личный кабинет'}
+            </>
+          )}
         </NavLink>
       </div>
     </nav>
