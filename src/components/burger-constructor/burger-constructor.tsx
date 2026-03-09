@@ -5,7 +5,6 @@ import { TConstructorIngredient } from '@utils-types';
 import { BurgerConstructorUI } from '@ui';
 import { useSelector, useDispatch } from '@store';
 import { createOrder, clearCurrentOrder } from '@slices/orderSlice';
-import { clearConstructor } from '@slices/constructorSlice';
 import {
   selectConstructorItems,
   selectOrderLoading,
@@ -41,7 +40,6 @@ export const BurgerConstructor: FC = () => {
 
   const closeOrderModal = () => {
     dispatch(clearCurrentOrder());
-    dispatch(clearConstructor());
   };
 
   const price = useMemo(
