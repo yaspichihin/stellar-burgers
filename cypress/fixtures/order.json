@@ -1,0 +1,24 @@
+{
+  "success": true,
+  "name": "Краторный био-марсианский бургер",
+  "order": {
+    "_id": "65f9b3e097ede0001d0672f5",
+    "status": "done",
+    "name": "Краторный био-марсианский бургер",
+    "createdAt": "2024-03-19T12:00:00.000Z",
+    "updatedAt": "2024-03-19T12:00:00.000Z",
+    "number": 12345,
+    "ingredients": [
+      "643d69a5c3f7b9001cfa093c",
+      "643d69a5c3f7b9001cfa0941",
+      "643d69a5c3f7b9001cfa093c"
+    ],
+    "owner": {
+      "name": "Test User",
+      "email": "test@stellar.com",
+      "createdAt": "2024-01-01T00:00:00.000Z",
+      "updatedAt": "2024-01-01T00:00:00.000Z"
+    },
+    "price": 2934
+  }
+}
